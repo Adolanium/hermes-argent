@@ -99,6 +99,13 @@ Search from **Overview**, jump directly to a category, then choose **Back to app
 ## Good to know
 
 <details>
+<summary><strong>Why do my sidebar icons look different from the demo?</strong></summary>
+
+The staged chat scenes use <a href="media/LUCIDE-LICENSE.txt">Lucide icons</a>. Argent keeps the built-in Hermes Desktop sidebar icons. There’s no icon pack to enable in Argent.
+
+</details>
+
+<details>
 <summary><strong>Missing theme, sidebar or centered composer?</strong></summary>
 
 - If Argent is missing, check that it’s enabled in **Hermes Market → Plugins**, then run **Reload desktop plugins** in the command palette. For a ZIP install, check for an extra folder after unzipping.

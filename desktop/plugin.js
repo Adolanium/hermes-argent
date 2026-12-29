@@ -132,6 +132,9 @@ const customCSS = `
       [data-slot=global-nav] .portal-rail-group {
         margin: 0; padding: 0; gap: 0; flex: none; max-height: 24vh; overflow-y: auto;
       }
+      @media (max-height: 720px) {
+        [data-slot=global-nav] [data-slot=rail-plugins] { max-height: 16vh; }
+      }
       [data-slot=global-nav] .portal-rail-foot { margin-top: auto; }
       .portal-nav-row, .portal-nav-header > button:last-child, .portal-new-session > button {
         color: var(--hc-text) !important; font: 450 14px/20px var(--hc-font) !important;
@@ -145,9 +148,12 @@ const customCSS = `
       }
       .portal-nav-row-label { opacity: 1; width: auto; max-width: none; }
       .portal-nav-row-icon, .portal-nav-header > button:last-child svg { width: 16px; height: 16px; }
-      .portal-sidebar { position: relative; padding: 0 !important; }
+      .portal-sidebar {
+        position: relative; padding: 0 !important;
+        --hc-chats-top: calc(max(46px + 2 * var(--hc-row), var(--hc-nav-bottom, 0px)) + 8px);
+      }
       [data-slot=sidebar-content] {
-        padding: calc(46px + 2 * var(--hc-row) + var(--hc-links,192px) + 15px) 8px 82px !important;
+        padding: var(--hc-chats-top) 8px 82px !important;
         gap: 0; overflow: hidden;
       }
       .portal-new-session {
@@ -215,7 +221,7 @@ const customCSS = `
     &[data-hc-rail] .portal-sidebar {
       .portal-sidebar-head { padding-inline-end: 33px; }
       [data-slot=agent-section] > [data-slot=sidebar-section-label] {
-        position: absolute; right: 13px; top: calc(63px + 2 * var(--hc-row) + var(--hc-links));
+        position: absolute; right: 13px; top: calc(var(--hc-chats-top) + 2px);
         width: 24px; padding: 0; z-index: 1;
       }
       [data-slot=agent-section] > [data-slot=sidebar-section-label] .portal-section-title { display: none; }
@@ -658,7 +664,7 @@ function mount(ctx) {
   const settings = settingsRail(document)
   const root = document.documentElement
   let frame = 0
-  let sidebar, links, dock, link, watching = false
+  let sidebar, links, pluginLinks, dock, link, watching = false
   const groups = ['data-hc-rail', 'data-hc-home', 'data-hc-single']
   function updateDock(active) {
     const visible = active ? Array.from(document.querySelectorAll(
@@ -716,6 +722,12 @@ function mount(ctx) {
     const next = active && root.hasAttribute('data-sessions-docked') &&
       document.querySelector('[data-zone-pane="sessions"][data-window-start] [data-slot="sidebar"]')
     const core = next && document.querySelector('[data-slot="rail-core"]')
+    const plugins = core && document.querySelector('[data-slot="global-nav"] [data-slot="rail-plugins"]')
+    if (plugins !== pluginLinks) {
+      if (pluginLinks) resize.unobserve(pluginLinks)
+      pluginLinks = plugins
+      if (pluginLinks) resize.observe(pluginLinks)
+    }
     if (next !== sidebar || links !== core) {
       if (sidebar) resize.unobserve(sidebar)
       if (links) resize.unobserve(links)
@@ -731,10 +743,13 @@ function mount(ctx) {
     root.toggleAttribute('data-hc-rail', Boolean(width && links))
     if (width && links) {
       root.style.setProperty('--hc-width', width + 'px')
-      root.style.setProperty('--hc-links', links.offsetHeight + 'px')
+      // Plugins occupy a separate group after the core links and divider.
+      // Reserve its visible bounds, even when the group scrolls internally.
+      const last = pluginLinks?.offsetHeight ? pluginLinks : links
+      root.style.setProperty('--hc-nav-bottom', (last.offsetTop + last.offsetHeight) + 'px')
     } else {
       root.style.removeProperty('--hc-width')
-      root.style.removeProperty('--hc-links')
+      root.style.removeProperty('--hc-nav-bottom')
     }
   }
   // Ignore typing animations and streamed Markdown. Only shell changes can
@@ -759,7 +774,7 @@ function mount(ctx) {
     cancelAnimationFrame(frame)
     link?.remove()
     for (const attr of groups) root.removeAttribute(attr)
-    for (const key of ['--hc-width','--hc-links']) root.style.removeProperty(key)
+    for (const key of ['--hc-width','--hc-nav-bottom']) root.style.removeProperty(key)
   })
 }
 
