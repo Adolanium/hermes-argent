@@ -3,9 +3,9 @@
 </p>
 
 <p align="center">
-  <strong><a href="https://github.com/Adolanium/hermes-argent/releases/latest/download/hermes-argent.zip">Download Argent</a></strong>
+  <strong><a href="#install">Install from Git</a></strong>
   &nbsp;&nbsp; · &nbsp;&nbsp;
-  <a href="#install">Install</a>
+  <a href="https://github.com/Adolanium/hermes-argent/releases/latest/download/hermes-argent.zip">Download ZIP</a>
   &nbsp;&nbsp; · &nbsp;&nbsp;
   <a href="#gallery">Gallery</a>
   &nbsp;&nbsp; · &nbsp;&nbsp;
@@ -28,38 +28,41 @@
 
 ## Install
 
-You need the redesigned **Hermes Desktop**. Hermes Argent is a standalone theme with one JavaScript file. No build step or changes to Hermes core are required.
+In the redesigned **Hermes Desktop**, open **Hermes Market → Plugins → Install from Git**. Paste this URL into **Repository**.
 
-1. Download **[hermes-argent.zip](https://github.com/Adolanium/hermes-argent/releases/latest/download/hermes-argent.zip)** and unzip it. Choose the named ZIP under [Releases](https://github.com/Adolanium/hermes-argent/releases/latest) if you’re browsing GitHub.
-2. Move the extracted **hermes-argent** folder into `~/.hermes/desktop-plugins/`. Create the destination folder if needed. With a custom Hermes home, use `$HERMES_HOME/desktop-plugins/`.
-3. In Hermes, open the command palette and run **Reload desktop plugins**.
-4. Go to **Settings → Appearance**, select **Hermes Argent**, then choose **Light**, **Dark** or **Auto**.
+```text
+https://github.com/Adolanium/hermes-argent
+```
+
+1. Click **Review repository**. Check that Hermes identifies **hermes-argent** as a **Desktop UI** plugin.
+2. Hermes may label Argent **Unverified** because it’s outside the catalog. Review the [plugin source](desktop/plugin.js), then click **Install**.
+3. In **Settings → Appearance**, choose **Hermes Argent**, then select **Light**, **Dark** or **Auto**.
+
+**Updating Argent?** Review the same URL again, leave the commit pin empty and turn on **Advanced → Force reinstall** before installing. This replaces the existing Argent folder, including a copy installed from the ZIP. Save any local edits first.
 
 <details>
-<summary><strong>On macOS</strong> &nbsp; · &nbsp; Find the folder or install from Terminal</summary>
+<summary><strong>Install from a ZIP instead</strong></summary>
 
-In Finder, press **⇧⌘G** and paste `~/.hermes/`. Open or create `desktop-plugins` there. The final path should be `~/.hermes/desktop-plugins/hermes-argent/plugin.js`.
+1. Download [hermes-argent.zip](https://github.com/Adolanium/hermes-argent/releases/latest/download/hermes-argent.zip) and unzip it.
+2. Move the extracted <code>hermes-argent</code> folder into <code>~/.hermes/desktop-plugins/</code>. Create the destination folder if needed. If you use a custom Hermes home, use <code>$HERMES_HOME/desktop-plugins/</code>.
+3. Run <strong>Reload desktop plugins</strong> in the command palette. Choose <strong>Hermes Argent</strong> in <strong>Settings → Appearance</strong>.
 
-If you downloaded the ZIP to Downloads, these commands extract and install it. They replace an existing Argent plugin file.
-
-```sh
-dest="${HERMES_HOME:-$HOME/.hermes}/desktop-plugins"
-mkdir -p "$dest"
-unzip -o "$HOME/Downloads/hermes-argent.zip" -d "$dest"
-```
+On macOS, press <strong>⇧⌘G</strong> in Finder and paste <code>~/.hermes/</code> to find the default folder. The installed file should be at <code>~/.hermes/desktop-plugins/hermes-argent/plugin.js</code>.
 
 </details>
 
 <details>
 <summary><strong>From source</strong> &nbsp; · &nbsp; Install from a checkout</summary>
 
-Run from the repository root, then follow steps 3 and 4.
+Run from the repository root. No build step is required.
 
 ```sh
 dest="${HERMES_HOME:-$HOME/.hermes}/desktop-plugins/hermes-argent"
 mkdir -p "$dest"
 cp desktop/plugin.js "$dest/plugin.js"
 ```
+
+Run **Reload desktop plugins** in the command palette, then choose **Hermes Argent** in **Settings → Appearance**.
 
 </details>
 
@@ -98,23 +101,23 @@ Search from **Overview**, jump directly to a category, then choose **Back to app
 <details>
 <summary><strong>Missing theme, sidebar or centered composer?</strong></summary>
 
-- Check for an extra folder after unzipping. There should be exactly one <code>hermes-argent</code> folder between <code>desktop-plugins</code> and <code>plugin.js</code>. Reload desktop plugins and check that Argent is enabled.
+- If Argent is missing, check that it’s enabled in **Hermes Market → Plugins**, then run **Reload desktop plugins** in the command palette. For a ZIP install, check for an extra folder after unzipping.
 - The Settings sidebar needs a window at least 900 pixels wide. If you opened a subpage directly, visit the Settings overview once to load the categories.
 - The composer can stay at the bottom in small windows, split chats, or when a long draft or pending approval needs the space.
 
 </details>
 
 <details>
-<summary><strong>Update or uninstall</strong></summary>
+<summary><strong>Uninstall</strong></summary>
 
-To update, replace the installed <code>hermes-argent/plugin.js</code> with the one from the latest ZIP and run <strong>Reload desktop plugins</strong>. To uninstall, switch to another theme, remove the installed <code>hermes-argent</code> folder and reload desktop plugins.
+Switch to another theme, remove the installed <code>hermes-argent</code> folder from <code>desktop-plugins</code> and run <strong>Reload desktop plugins</strong>.
 
 </details>
 
 <details>
 <summary><strong>Compatibility and privacy</strong></summary>
 
-Tested with the Hermes Desktop 1.1.2 renderer on macOS. Other platforms are unverified. Argent registers through the theme SDK and uses CSS and DOM observers for layout and navigation. This direct interface access falls outside the catalog’s SDK-only rule, so Argent is distributed for manual installation. Future changes to Hermes markup may require a theme update.
+Tested with the Hermes Desktop 1.1.2 renderer and Git installer on macOS. Other platforms are unverified. Argent registers through the theme SDK and uses CSS and DOM observers for layout and navigation. This direct interface access falls outside the catalog’s SDK-only rule. **Install from Git** and **Force reinstall** both work for this desktop plugin without a catalog listing. Future changes to Hermes markup may require a theme update.
 
 The plugin makes no network requests, loads no remote assets and stores no chat content. Additional navigation labels are in English.
 
