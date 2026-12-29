@@ -1,35 +1,59 @@
 <p align="center">
-  <a href="media/Hermes-Argent.mp4?raw=1"><img src="media/argent.png" width="100%" alt="Hermes Argent — A theme for Hermes Desktop"></a>
+  <img src="media/argent.png" width="100%" alt="Hermes Argent — A theme for Hermes Desktop">
 </p>
 
 <p align="center">
-  <a href="hermes-argent.zip?raw=1"><strong>Download Argent</strong></a>
-  &nbsp;&nbsp;·&nbsp;&nbsp;
-  <a href="media/Hermes-Argent.mp4?raw=1"><strong>Watch Moonlight</strong> &nbsp; 0:40</a>
-  &nbsp;&nbsp;·&nbsp;&nbsp;
+  <strong><a href="https://github.com/Adolanium/hermes-argent/releases/latest/download/hermes-argent.zip">Download Argent</a></strong>
+  &nbsp;&nbsp; · &nbsp;&nbsp;
   <a href="#install">Install</a>
-  &nbsp;&nbsp;·&nbsp;&nbsp;
+  &nbsp;&nbsp; · &nbsp;&nbsp;
   <a href="#gallery">Gallery</a>
+  &nbsp;&nbsp; · &nbsp;&nbsp;
+  <a href="https://github.com/Adolanium/hermes-argent/releases/latest/download/Hermes-Argent.mp4">Full film &nbsp; ↗</a>
 </p>
 
-**Hermes Argent** brings your agents, devices and conversations into one sidebar. Start a chat in the center of the window. Send your first message and the composer settles beneath the conversation.
+<p align="center">
+  <strong>One sidebar for all your agents. The rest of the window is yours.</strong><br>
+  Start in the center. Send a message and the composer settles beneath the conversation.
+</p>
 
-[![In a new chat, open Settings, select Appearance, switch to Dark and return to the same chat](media/appearance.webp)](media/Hermes-Argent.mp4?raw=1)
+<a href="https://github.com/Adolanium/hermes-argent/releases/latest/download/Hermes-Argent.mp4">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="media/team.png">
+    <img src="media/moonlight.webp" width="100%" alt="Switch from Forge to Design, choose Dark in Settings and watch a silver mountain range take shape in the conversation.">
+  </picture>
+</a>
 
-<p align="center"><sub>From the film <em>Moonlight</em> &nbsp; / &nbsp; Settings → Appearance → Dark</sub></p>
+<p align="center"><sub><strong>MOONLIGHT</strong> &nbsp; / &nbsp; Film excerpt &nbsp; · &nbsp; <a href="https://github.com/Adolanium/hermes-argent/releases/latest/download/Hermes-Argent.mp4">Download the full 40-second demo with sound</a></sub></p>
 
 ## Install
 
-Download the [desktop plugin](hermes-argent.zip?raw=1) and unzip it. Move the entire <code>hermes-argent</code> folder into <code>~/.hermes/desktop-plugins/</code>. If you use a custom <code>HERMES_HOME</code>, use its <code>desktop-plugins</code> folder instead.
+You need the redesigned **Hermes Desktop**. Hermes Argent is a standalone theme with one JavaScript file. No build step or changes to Hermes core are required.
 
-1. Run **Reload desktop plugins** in the Hermes command palette.
-2. Open **Settings → Appearance** and select **Hermes Argent** in the theme picker.
-3. Choose **Light**, **Dark** or **Auto** to follow your system.
+1. Download **[hermes-argent.zip](https://github.com/Adolanium/hermes-argent/releases/latest/download/hermes-argent.zip)** and unzip it. Choose the named ZIP under [Releases](https://github.com/Adolanium/hermes-argent/releases/latest) if you’re browsing GitHub.
+2. Move the extracted **hermes-argent** folder into `~/.hermes/desktop-plugins/`. Create the destination folder if needed. With a custom Hermes home, use `$HERMES_HOME/desktop-plugins/`.
+3. In Hermes, open the command palette and run **Reload desktop plugins**.
+4. Go to **Settings → Appearance**, select **Hermes Argent**, then choose **Light**, **Dark** or **Auto**.
 
 <details>
-<summary><strong>Install from a checkout</strong></summary>
+<summary><strong>On macOS</strong> &nbsp; · &nbsp; Find the folder or install from Terminal</summary>
 
-Run from the repository root. The plugin ships as one JavaScript file with no build step.
+In Finder, press **⇧⌘G** and paste `~/.hermes/`. Open or create `desktop-plugins` there. The final path should be `~/.hermes/desktop-plugins/hermes-argent/plugin.js`.
+
+If you downloaded the ZIP to Downloads, these commands extract and install it. They replace an existing Argent plugin file.
+
+```sh
+dest="${HERMES_HOME:-$HOME/.hermes}/desktop-plugins"
+mkdir -p "$dest"
+unzip -o "$HOME/Downloads/hermes-argent.zip" -d "$dest"
+```
+
+</details>
+
+<details>
+<summary><strong>From source</strong> &nbsp; · &nbsp; Install from a checkout</summary>
+
+Run from the repository root, then follow steps 3 and 4.
 
 ```sh
 dest="${HERMES_HOME:-$HOME/.hermes}/desktop-plugins/hermes-argent"
@@ -37,69 +61,70 @@ mkdir -p "$dest"
 cp desktop/plugin.js "$dest/plugin.js"
 ```
 
-To remove Argent, select a different theme, remove the installed <code>hermes-argent</code> folder and reload desktop plugins.
-
 </details>
 
 ## Gallery
 
-### From one agent to a whole studio
+### Four agents, two machines
 
-Expand an agent to see its threads, or collapse it to make room for another. The sidebar keeps local and remote machines grouped so you can see where a conversation lives.
+Open a conversation with Forge on a remote Mac, then switch to Design on your laptop. Each machine keeps its own group. Expand just the agents you’re working with.
 
-[![Four agents across two devices, with a conversation open in Forge](media/team.png)](media/team.png)
+[![Hermes, Design, Atlas and Forge grouped by machine, with a conversation open in Forge](media/team.png)](media/team.png)
 
 ### The first message
 
-The workspace, model picker and approval controls stay with the composer. Split panes, long drafts and pending approvals can move it to the bottom early so the next action stays within reach.
+Choose a workspace above the composer. The model picker, permission controls and voice input stay within reach as you type. **Auto** follows your system appearance.
 
 <table>
   <tr>
-    <td width="50%"><a href="media/studio.png"><img src="media/studio.png" alt="A new Design chat in light mode"></a><br><strong>Light</strong> &nbsp; <sub>New chat</sub></td>
-    <td width="50%"><a href="media/studio-dark.png"><img src="media/studio-dark.png" alt="The same workspace in dark mode"></a><br><strong>Dark</strong> &nbsp; <sub>Same workspace</sub></td>
+    <td width="50%"><a href="media/studio.png"><img src="media/studio.png" width="100%" alt="A new Design conversation in light mode"></a><br><strong>Light</strong> &nbsp; <sub>New chat</sub></td>
+    <td width="50%"><a href="media/studio-dark.png"><img src="media/studio-dark.png" width="100%" alt="The same conversation and workspace in dark mode"></a><br><strong>Dark</strong> &nbsp; <sub>Same workspace</sub></td>
   </tr>
 </table>
 
-### Settings, one click away
+### A sidebar for Settings
 
-Jump between sections with the category list on the left. **Overview** opens the searchable directory. **Back to app** returns to Chats. Hermes provides the categories, controls and saved values. Each agent keeps its own configuration.
+Search from **Overview**, jump directly to a category, then choose **Back to app** to return to Chats. Hermes still handles every setting. Individual agents keep their own configuration.
 
-[![The Argent settings sidebar with native notification controls and sound preferences](media/notifications-dark.png)](media/notifications-dark.png)
+<table>
+  <tr>
+    <td width="50%"><a href="media/settings-light.png"><img src="media/settings-light.png" width="100%" alt="Settings overview with the category sidebar and search field"></a><br><strong>Overview</strong> &nbsp; <sub>Light</sub></td>
+    <td width="50%"><a href="media/appearance-dark.png"><img src="media/appearance-dark.png" width="100%" alt="Appearance with native color mode, accent and sidebar controls"></a><br><strong>Appearance</strong> &nbsp; <sub>Dark</sub></td>
+  </tr>
+</table>
 
-<p align="center">
-  <a href="media/settings-light.png">Overview in light</a> &nbsp;·&nbsp;
-  <a href="media/settings-dark.png">Overview in dark</a> &nbsp;·&nbsp;
-  <a href="media/appearance-light.png">Appearance in light</a> &nbsp;·&nbsp;
-  <a href="media/appearance-dark.png">Appearance in dark</a>
-</p>
-
-## Compatibility
-
-Tested with the redesigned **Hermes Desktop 1.1.2** renderer on macOS. Other platforms are unverified. The Settings sidebar appears in windows at least 900 pixels wide. If you open a subpage directly, visit the Settings overview once to load the category list. Smaller windows use the regular navigation.
-
-Argent registers through the Desktop theme SDK. It also uses CSS selectors and DOM observers for layout and navigation. This private build requires no changes to Hermes core, but **it fails the catalog validator’s SDK-only rule** for direct access to the app interface. Changes to Hermes markup may require an update.
-
-The plugin makes no network requests, loads no remote assets and stores no chat content. The theme follows Hermes’ appearance settings. The added navigation labels are in English.
+## Good to know
 
 <details>
-<summary><strong>Verification and packaging</strong></summary>
+<summary><strong>Missing theme, sidebar or centered composer?</strong></summary>
 
-```sh
-node --test tests/*.mjs
-python3 scripts/package.py
-```
-
-The packaging script checks that the ZIP contains only <code>hermes-argent/plugin.js</code> and matches the source byte for byte.
-
-The optional integration test requires Playwright with Chromium and the packaged Hermes web app. Run <code>node tests/renderer/settings.mjs</code>. Set <code>HERMES_WEBAPP</code> for a custom renderer path, <code>CHROMIUM_PATH</code> for a browser executable and <code>SCREENSHOTS</code> for an output directory. It blocks network traffic and tests navigation, search, mode changes, a switch, window resizing and plugin cleanup with a simulated SDK host.
+- Check for an extra folder after unzipping. There should be exactly one <code>hermes-argent</code> folder between <code>desktop-plugins</code> and <code>plugin.js</code>. Reload desktop plugins and check that Argent is enabled.
+- The Settings sidebar needs a window at least 900 pixels wide. If you opened a subpage directly, visit the Settings overview once to load the categories.
+- The composer can stay at the bottom in small windows, split chats, or when a long draft or pending approval needs the space.
 
 </details>
 
 <details>
-<summary><strong>About the film and screenshots</strong></summary>
+<summary><strong>Update or uninstall</strong></summary>
 
-<i>Moonlight</i> follows a fictional team working on the closing shot of a film. The chat views are staged using Argent’s stylesheet. Settings was captured in the packaged Hermes renderer with isolated data. The pointer, silver transition and moving mountain range are film effects. The film makes no claim about a model’s output or response time.
+To update, replace the installed <code>hermes-argent/plugin.js</code> with the one from the latest ZIP and run <strong>Reload desktop plugins</strong>. To uninstall, switch to another theme, remove the installed <code>hermes-argent</code> folder and reload desktop plugins.
 
-Original instrumental generated with Sound. Effects from Monid and ElevenLabs, mixed with synthesized movement. The staged interface uses Hermes avatar samples and <a href="media/LUCIDE-LICENSE.txt">Lucide icons</a>.
+</details>
+
+<details>
+<summary><strong>Compatibility and privacy</strong></summary>
+
+Tested with the Hermes Desktop 1.1.2 renderer on macOS. Other platforms are unverified. Argent registers through the theme SDK and uses CSS and DOM observers for layout and navigation. This direct interface access falls outside the catalog’s SDK-only rule, so Argent is distributed for manual installation. Future changes to Hermes markup may require a theme update.
+
+The plugin makes no network requests, loads no remote assets and stores no chat content. Additional navigation labels are in English.
+
+</details>
+
+<details>
+<summary><strong>Behind Moonlight</strong> &nbsp; · &nbsp; Film and screenshot credits</summary>
+
+The chat scenes use fictional agents and conversations staged with Argent’s stylesheet. The Settings screenshots come from an isolated Hermes renderer. The silver transition, pointer animation and moving landscape were created for the film.
+
+Music generated with Sound. Effects from Monid and ElevenLabs, mixed with synthesized air and movement. The staged interface uses Hermes avatar samples and <a href="media/LUCIDE-LICENSE.txt">Lucide icons</a>.
 
 </details>
