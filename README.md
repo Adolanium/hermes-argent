@@ -76,7 +76,7 @@ Open a conversation with Forge on a remote Mac, then switch to Design on your la
 
 ### The first message
 
-Choose a workspace above the composer. The model picker, permission controls and voice input stay within reach as you type. **Auto** follows your system appearance.
+In a new bot chat, the active agent’s name sits above the composer. Use the picker beside **New chat** to start a conversation with another agent. Expand the status bar to show your enabled workspace and permission controls. **Auto** follows your system appearance.
 
 <table>
   <tr>
@@ -84,6 +84,12 @@ Choose a workspace above the composer. The model picker, permission controls and
     <td width="50%"><a href="media/studio-dark.png"><img src="media/studio-dark.png" width="100%" alt="The same conversation and workspace in dark mode"></a><br><strong>Dark</strong> &nbsp; <sub>Same workspace</sub></td>
   </tr>
 </table>
+
+### Around the workspace
+
+Inbox marks unread results with a blue dot and a heavier title. Library keeps previews, file paths and source chats together. Agents, Connections, Routines and Hermes Market share the same compact headings and controls.
+
+Use **Toggle status bar** in the command palette to show or hide the status row. The button fills in when the bar is open, white in dark mode and black in light mode.
 
 ### A sidebar for Settings
 

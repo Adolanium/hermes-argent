@@ -312,7 +312,32 @@ const customCSS = `
     background: var(--theme-primary) !important; color: var(--hc-bg) !important;
     border-radius: 50% !important; height: 30px; width: 30px;
   }
-  [data-slot=portal-status-bar] { opacity: 1; }
+  /* Keep Hermes' placement and notification-strip offsets. Paint outside
+     the row so its measured height and drag targets stay unchanged. */
+  [data-slot=portal-status-bar] {
+    opacity: 1;
+    --portal-status-bar-gap: 5px;
+    --portal-status-bar-glyph: 14px;
+  }
+  [data-slot=portal-status-bar][data-open] {
+    inset-inline-end: max(14px, var(--portal-workspace-inset-end));
+    border-radius: 8px;
+    background: light-dark(#f3f3f3,#101010);
+    box-shadow: 0 0 0 4px light-dark(#f3f3f3,#101010), 0 0 0 5px var(--hc-line), 0 3px 10px #0001;
+  }
+  [data-slot=portal-status-bar] [data-slot=portal-status-bar-toggle] {
+    border: 0; border-radius: 6px; box-shadow: none;
+    color: var(--hc-muted); background: var(--hc-hover);
+  }
+  [data-slot=portal-status-bar-toggle][aria-expanded=false]:hover {
+    color: var(--hc-text); background: var(--hc-selected);
+  }
+  [data-slot=portal-status-bar][data-open] [data-slot=portal-status-bar-toggle] {
+    background: light-dark(#181818,#fafafa); color: light-dark(#fff,#101010);
+  }
+  [data-slot=portal-status-bar-toggle]:focus-visible {
+    outline: 2px solid var(--theme-midground); outline-offset: 2px;
+  }
 
   [data-slot=portal-status-bar-chip] > :is(button,div) {
     border: 0 !important; box-shadow: none !important; background: transparent !important;
@@ -334,15 +359,14 @@ const customCSS = `
       position: static !important; translate: none; height: 20px !important;
     }
   }
-  [data-slot=portal-status-bar][data-open] { bottom: 11px; right: 14px; }
   [data-slot=portal-status-bar-chip] { background: transparent !important; border: none !important; box-shadow: none !important; }
   [data-slot=portal-status-bar-chip] > button:hover { background: var(--hc-hover) !important; }
   /* Position the actual workspace and permission triggers, including their focus
      rings and native menus. Keep the ordinary status row in split view. */
   @supports (anchor-name: --hc-input) {
     &[data-hc-single] {
-      [data-chat-surface]:not([data-pane-hidden] *) [data-slot=composer-surface] { anchor-name: --hc-input; }
-      [data-chat-surface]:not([data-pane-hidden] *) .portal-composer-add { anchor-name: --hc-add; }
+      [data-chat-surface]:not([data-pane-hidden] *, [data-route-covered] *) [data-slot=composer-surface] { anchor-name: --hc-input; }
+      [data-chat-surface]:not([data-pane-hidden] *, [data-route-covered] *) .portal-composer-add { anchor-name: --hc-add; }
       [data-slot=portal-status-bar][data-open] [data-status-item=workspace-cwd] {
         position: fixed; position-anchor: --hc-input; inset: auto;
         top: calc(anchor(bottom) + 9px); left: anchor(left);
@@ -368,11 +392,28 @@ const customCSS = `
     }
     &[data-hc-home] [data-chat-surface]:has([data-chat-empty-host]) {
       [data-slot=composer-dock] { bottom: max(0px, calc(60% - 120px)); padding-top: 0; }
+      /* Only replace the native bot welcome. Other empty-state contributions
+         and first-run actions must stay available. */
+      [data-chat-empty-host] [data-slot=bot_chat_empty] { display: none; }
+      [data-hc-agent]::after {
+        content: attr(data-hc-agent); position: absolute; bottom: calc(100% + 24px);
+        left: 50%; translate: -50% 0; max-width: 80%; overflow: hidden;
+        white-space: nowrap; text-overflow: ellipsis; pointer-events: none;
+        color: var(--hc-muted); font: 500 13px/28px var(--hc-font);
+      }
       .portal-composer-placeholder:not([data-dictating] *)::after { content: "Ask Hermes anything, @ to add files, / for commands"; }
       [data-slot=composer-root]::before {
         content: "What will you build?"; position: absolute; bottom: calc(100% + 60px);
         width: 100%; text-align: center; color: var(--hc-text);
         font: 500 28px/36px var(--hc-font); letter-spacing: -.8px; pointer-events: none;
+      }
+    }
+    @supports (anchor-name: --hc-input) {
+      &[data-hc-home][data-hc-single]:has([data-hc-agent]):has([data-slot=portal-status-bar][data-open] [data-status-item=workspace-cwd]) {
+        [data-hc-agent]::after { left: calc(50% - 6px); translate: -100% 0; max-width: 42%; }
+        [data-slot=portal-status-bar][data-open] [data-status-item=workspace-cwd] {
+          left: calc(anchor(center) + 6px); translate: none;
+        }
       }
     }
   }
@@ -392,6 +433,150 @@ const customCSS = `
       [data-slot=global-nav] .portal-nav-row-label { opacity: 1; display: block; }
     }
   }
+
+  /* Shared page frame. Leave native sticky positions, scrolling, tab
+     indicators and responsive layouts in the hands of Hermes. */
+  [data-page-surface]:not([data-hc-settings]) {
+    --portal-page-header-gap: 16px;
+    --portal-page-title-block: 0px;
+    --portal-page-rhythm: 18px;
+    --portal-page-description-ink: var(--hc-muted);
+    --portal-page-background: var(--hc-bg);
+    --portal-surface-field: var(--hc-hover);
+    --portal-stroke-field: var(--hc-line);
+    --portal-stroke-divider: var(--hc-line);
+    --portal-tab-ink: var(--hc-muted);
+    --portal-tab-ink-active: var(--hc-text);
+    --portal-tab-underline-active: var(--hc-text);
+    --portal-surface-row-hover: var(--hc-hover);
+    --portal-radius-tile: 12px;
+    --portal-radius-settings-card: 12px;
+    --portal-type-ui-size: 13px;
+    --portal-font-signal: var(--hc-font);
+    --portal-text-secondary: var(--hc-muted);
+    --hc-card: light-dark(#fff,#202020);
+    font-family: var(--hc-font);
+    .portal-page-header-title > h1 {
+      font: 600 24px/32px var(--hc-font); letter-spacing: -.6px;
+      color: var(--hc-text); text-transform: none;
+    }
+    .portal-page-header-description, [data-slot=empty-state-description] {
+      font: 400 14px/21px var(--hc-font); letter-spacing: normal; color: var(--hc-muted);
+    }
+    .portal-page-header-description { margin-top: 4px; text-wrap: pretty; }
+    .portal-page-tabs-list { gap: 20px; }
+    .portal-page-tabs-list > [role=tab] { font-size: 13px; letter-spacing: normal; }
+    .portal-page-tab-count:not(:has([data-slot=count-skeleton])) {
+      font: 500 11px/17px var(--hc-font); font-variant-numeric: tabular-nums;
+      border-radius: 6px; padding-inline: 5px; background: var(--hc-hover);
+    }
+    [aria-selected=true] .portal-page-tab-count:not(:has([data-slot=count-skeleton])) { background: var(--hc-selected); }
+    [data-slot=search-field] {
+      background: var(--hc-hover); border: 1px solid transparent;
+      border-radius: 9px; color: var(--hc-text); font: 400 13px/20px var(--hc-font);
+    }
+    [data-slot=search-field]:focus-within { border-color: var(--theme-midground); }
+    [data-slot=segmented-control] {
+      background: var(--hc-hover); padding: 3px; border: 0; border-radius: 9px; box-shadow: none;
+      button { font: 500 13px/20px var(--hc-font); border-radius: 7px; box-shadow: none; }
+      button[aria-pressed=true] {
+        color: var(--hc-text); background: light-dark(#fff,#383838); box-shadow: 0 1px 3px #0002;
+      }
+    }
+    [data-slot=button][data-variant=outline] {
+      border: 1px solid var(--hc-line); border-radius: 8px; background: var(--hc-bg);
+      box-shadow: 0 1px 2px #00000006; color: var(--hc-text); font-weight: 500;
+    }
+    [data-slot=button][data-variant=outline]:enabled:hover { background: var(--hc-hover); }
+    [data-slot=empty-state-title] { font: 600 15px/22px var(--hc-font); letter-spacing: -.2px; }
+    [data-slot=badge] { border-radius: 6px; font: 500 12px/18px var(--hc-font); }
+    [data-slot=switch][data-state=checked] { background: #0d82ed; }
+    [data-slot=switch-thumb] { background: white; }
+    [data-slot=portal-section-head] :is(h2,h3), .catalog-section-heading h2 {
+      font: 600 15px/22px var(--hc-font); letter-spacing: -.2px;
+    }
+    :is(.library-card, .library-table-card, .agent-directory-card, .agent-overview-card,
+        .routines-surface-card, .routines-runs-table-card, [data-catalog-card]:not([data-catalog-editorial-art])) {
+      background-color: var(--hc-card); border-radius: 12px;
+      box-shadow: inset 0 0 0 1px var(--hc-line);
+    }
+    :is(.library-card, .agent-directory-card, [data-catalog-card]:not([data-catalog-editorial-art])):hover {
+      background-color: light-dark(#fafafa,#252525);
+      box-shadow: inset 0 0 0 1px light-dark(#ccc,#505050), 0 2px 6px #00000008;
+    }
+    :is(.library-card-name, .agent-directory-card-name, .routines-row-title, .agent-capability-row-name) {
+      font: 550 14px/20px var(--hc-font); letter-spacing: -.15px;
+    }
+    :is(.library-card-sub, .agent-directory-card-meta, .routines-row-meta, .agent-capability-row-description) {
+      font: 400 13px/19px var(--hc-font); color: var(--hc-muted); letter-spacing: normal;
+    }
+    .library-grid { gap: 12px; }
+    .library-table-card { margin-inline: 0; padding-inline: 14px; }
+    .library-card-thumb { border-radius: 8px; overflow: hidden; }
+    .library-table { min-width: 0; font: 400 13px/20px var(--hc-font); }
+    .library-table .library-col-name { width: 28%; }
+    .library-table .library-col-location { width: 35%; }
+    .library-stage .portal-page-sticky-row { row-gap: 10px; }
+    .library-table-card { container: argent-files / inline-size; }
+    @container argent-files (max-width: 32rem) {
+      .library-table .library-col-location { display: none; }
+      .library-table .library-col-name { width: 42%; }
+      .library-table .library-col-tag { width: 3rem; }
+    }
+    .library-table th { text-transform: none; letter-spacing: normal; font-weight: 500; }
+    .library-table td { padding-block: 10px; }
+    .library-table tbody tr:hover { background: var(--hc-hover); }
+    .library-tag, .routines-agent-tag, .agent-management-machine {
+      border-radius: 6px; font: 500 12px/18px var(--hc-font); letter-spacing: normal; text-transform: none;
+    }
+    .agent-management-machine[data-connected=true] {
+      color: light-dark(#18734c,#7bd7ac); background: light-dark(#ebf8f1,#183329);
+    }
+    .agent-directory-grid { gap: 12px; }
+    .agent-directory-card { padding: 14px 16px; gap: 12px; }
+    .agent-directory-card-chevron { color: var(--hc-muted); }
+    .routines-row-schedule { font: 450 12px/18px var(--hc-font); font-variant-numeric: tabular-nums; }
+    .agent-capability-row, .routines-row { padding-block: 12px; }
+    .agent-capability-row:hover, .routines-row:hover { background-color: var(--hc-hover); }
+    .catalog-bento { gap: 14px; }
+    [data-catalog-card] .catalog-card-title { font: 600 16px/22px var(--hc-font); letter-spacing: -.3px; }
+    [data-catalog-variant=hero] .catalog-card-title { font-size: 20px; line-height: 26px; }
+    .catalog-card-description { font: 400 13px/20px var(--hc-font); }
+  }
+
+  /* Align the Inbox list with the heading and keep unread and running
+     states independent. Rows are still Hermes' own focusable buttons. */
+  .inbox-body ul {
+    width: 100%; max-width: var(--portal-column-page); gap: 0; padding: 2px 4px 20px;
+    li + li { border-top: 1px solid var(--hc-line); }
+    [data-slot=row-button] {
+      padding: 13px 12px; background-color: transparent; border-radius: 9px;
+      font: 400 13px/20px var(--hc-font);
+    }
+    [role=status] { background: light-dark(#0874d9,#61adff); margin-top: 7px; }
+    .truncate { font-size: 14px; color: var(--hc-text); font-weight: 450; }
+    [data-slot=row-button]:has([role=status]) .truncate { font-weight: 600; }
+    .line-clamp-2 { font: 400 13px/20px var(--hc-font); color: var(--hc-muted); }
+    .tabular-nums { font-size: 12px; color: var(--hc-muted); }
+  }
+
+  /* Portaled menus live outside page surfaces. Preserve the native
+     animation, menu positioning, warning colors and keyboard navigation. */
+  :is([data-slot=dropdown-menu-content], [data-slot=context-menu-content],
+      [data-slot=dropdown-menu-sub-content], [data-slot=context-menu-sub-content],
+      [data-slot=select-content], [data-slot=popover-content], [data-slot=dialog-content]) {
+    font-family: var(--hc-font); background-color: var(--hc-panel);
+    border: 1px solid var(--hc-line); border-radius: 12px;
+    box-shadow: 0 4px 12px #0000000d, 0 12px 32px light-dark(#00000014,#0005);
+  }
+  :is([data-slot=dropdown-menu-item], [data-slot=context-menu-item], [data-slot=select-item]) {
+    font: 400 13px/20px var(--hc-font); border-radius: 7px;
+  }
+  [data-slot=tooltip-content] {
+    color: light-dark(#fff,#171717); background: light-dark(#252525,#f5f5f5);
+    border-radius: 7px; font: 450 12px/17px var(--hc-font); padding: 5px 9px;
+  }
+  [data-slot=tooltip-arrow] { fill: light-dark(#252525,#f5f5f5); }
 
   /* Scope the page chrome to Hermes settings. The app owns the fields,
      search, focus rings, disclosure state and disabled / destructive states. */
@@ -668,12 +853,13 @@ function mount(ctx) {
   const groups = ['data-hc-rail', 'data-hc-home', 'data-hc-single']
   function updateDock(active) {
     const visible = active ? Array.from(document.querySelectorAll(
-      '[data-chat-surface]:not([data-pane-hidden] *) [data-slot="composer-dock"]'
+      '[data-chat-surface]:not([data-pane-hidden] *, [data-route-covered] *) [data-slot="composer-dock"]:not([data-popped-out])'
     )).filter(el => el.offsetWidth) : []
     const current = visible.length === 1 ? visible[0] : null
     if (dock !== current) {
       link?.remove()
       if (dock) {
+        delete dock.dataset.hcAgent
         resize.unobserve(dock)
         const surface = dock.closest('[data-chat-surface]')
         if (surface) resize.unobserve(surface)
@@ -692,10 +878,16 @@ function mount(ctx) {
     }
     root.toggleAttribute('data-hc-single', Boolean(dock && dock.offsetWidth > 610))
     const surface = dock?.closest('[data-chat-surface]')
+    const empty = surface?.querySelector('[data-chat-empty-host]')
+    const agent = empty?.querySelector('[data-slot=bot_chat_empty] .wordmark[aria-label]')?.getAttribute('aria-label')
+    if (dock && dock.dataset.hcAgent !== agent) {
+      if (agent) dock.dataset.hcAgent = agent
+      else delete dock.dataset.hcAgent
+    }
     // Drop back to the bottom when attachments, a long draft or approval cards
     // would leave insufficient space for the centered welcome layout.
     root.toggleAttribute('data-hc-home', Boolean(
-      surface?.querySelector('[data-chat-empty-host]') &&
+      empty && !surface.querySelector('.discovery-landing-greeting')?.offsetHeight &&
       !surface.querySelector('[data-approval-stack] [data-stack-count]:not([data-stack-count="0"])') &&
       surface.clientHeight > 500 && dock.offsetHeight < surface.clientHeight * 0.39
     ))
@@ -712,7 +904,7 @@ function mount(ctx) {
       if (active) {
         mutations.observe(document.body, {
           subtree: true, childList: true, attributes: true,
-          attributeFilter: ['data-pane-hidden', 'data-window-start', 'data-stack-count']
+          attributeFilter: ['data-pane-hidden', 'data-route-covered', 'data-popped-out', 'data-window-start', 'data-stack-count', 'aria-label']
         })
       } else {
         mutations.disconnect()
@@ -755,7 +947,8 @@ function mount(ctx) {
   // Ignore typing animations and streamed Markdown. Only shell changes can
   // replace the dock, switch a tab or change the empty state.
   const mutations = new MutationObserver(records => {
-    for (const { target } of records) {
+    for (const { target, attributeName } of records) {
+      if (attributeName === 'aria-label' && !target.matches('[data-slot=bot_chat_empty] .wordmark')) continue
       if (target.closest('[data-slot="aui_assistant-message-content"], .portal-composer-placeholder, .portal-type-slot, [contenteditable=true]')) continue
       schedule()
       break
@@ -763,7 +956,7 @@ function mount(ctx) {
   })
   const themeChanges = new MutationObserver(schedule)
   themeChanges.observe(root, {
-    attributes: true, attributeFilter: ['data-hermes-theme', 'data-shell', 'data-sessions-docked']
+    attributes: true, attributeFilter: ['data-hermes-theme', 'data-shell', 'data-sessions-docked', 'data-route-covered']
   })
   sync()
   ctx.onDispose(() => {
@@ -773,6 +966,7 @@ function mount(ctx) {
     resize.disconnect()
     cancelAnimationFrame(frame)
     link?.remove()
+    if (dock) delete dock.dataset.hcAgent
     for (const attr of groups) root.removeAttribute(attr)
     for (const key of ['--hc-width','--hc-nav-bottom']) root.style.removeProperty(key)
   })
